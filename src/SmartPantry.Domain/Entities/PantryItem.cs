@@ -13,6 +13,7 @@ public class PantryItem: BasicAggregateRoot<Guid>
     public Guid PantryId { get; set; } = Guid.Empty;
     public string Barcode { get; set; } = string.Empty;
     public DateTime Expiration { get; set; } = DateTime.MinValue;
+    public DateTime Added { get; set; } = DateTime.MinValue;
     public ItemStatus Status { get; set; }
     public string Note { get; set; } = string.Empty;
 }

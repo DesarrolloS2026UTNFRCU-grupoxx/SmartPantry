@@ -13,6 +13,7 @@ using Volo.Abp.Application.Dtos;
 using Volo.Abp.Application.Services;
 using Volo.Abp.Domain.Repositories;
 using Volo.Abp.ObjectMapping;
+using static SmartPantry.Permissions.SmartPantryPermissions;
 
 namespace SmartPantry.PantryItems;
 
@@ -35,7 +36,7 @@ public class SmartPantryService : ApplicationService, ISmartPantryService
     {
         var pantryItem = ObjectMapper.Map<CreateUpdatePantryItemDto, PantryItem>(input);
         await _smartPantryItemRepository.InsertAsync(pantryItem);
-        return ToDto(pantryItem);
+        return ObjectMapper.Map<PantryItem, PantryItemDto>(pantryItem);
         /*var pantryItem = new PantryItem
         {
             Id = GuidGenerator.Create(),

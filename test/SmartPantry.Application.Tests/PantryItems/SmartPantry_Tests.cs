@@ -24,7 +24,7 @@ public abstract class SmartPantryService_Tests<TStartupModule> : SmartPantryAppl
     public async Task Should_Create_Valid_PantryItem()
     {
         //
-        var a = new CreateUpdatePantryItemDto
+        /*var a = new CreateUpdatePantryItemDto
         {
             Name = "Mayonesa",
             Note = "Mayonesa",
@@ -33,9 +33,18 @@ public abstract class SmartPantryService_Tests<TStartupModule> : SmartPantryAppl
             Barcode = "7791234567890",
             PantryId = Guid.NewGuid()
         };
-        var result = await _smartPantryService.CreateAsync(a
-            
-        );
+        var result = await _smartPantryService.CreateAsync(a);
+*/
+        var result = await _smartPantryService.CreateAsync(
+            new CreateUpdatePantryItemDto
+            {
+                Name = "Mayonesa",
+                Note = "Mayonesa",
+                Status = "Cerrado",
+                Expiration = DateTime.Now.AddMonths(3),
+                Barcode = "7791234567890",
+                PantryId = Guid.NewGuid()
+            });
 
         //Assert
         result.Id.ShouldNotBe(Guid.Empty);
