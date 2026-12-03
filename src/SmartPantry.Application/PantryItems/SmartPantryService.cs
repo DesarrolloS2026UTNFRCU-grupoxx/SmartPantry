@@ -1,16 +1,18 @@
-﻿using SmartPantry.Localization;
+﻿using SmartPantry.Books;
+using SmartPantry.Localization;
 using SmartPantry.PantryItems;
 using SmartPantry.Permissions;
 using SmartPantry.Shared;
 using SmartPantryApp.Entities;
 using System;
-using System.IO;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using Volo.Abp.Application.Dtos;
 using Volo.Abp.Application.Services;
 using Volo.Abp.Domain.Repositories;
+using Volo.Abp.ObjectMapping;
 
 namespace SmartPantry.PantryItems;
 
@@ -22,23 +24,19 @@ public class SmartPantryService : ApplicationService, ISmartPantryService
     {
         _smartPantryItemRepository = smartPantryItemRepository;
     }
-    /*public async Task<List<PantryItemDto>> GetListAsync()
-    {
-        var items = await _smartPantryItemRepository.GetListAsync();
-        return items
-            .Select(item => new PantryItemDto
-            {
-                Id = item.Id
-            }).ToList();
-    }*/
+
     public async Task<PantryItemDto> GetAsync(Guid id)
     {
         var item = await _smartPantryItemRepository.GetAsync(id);
         return ToDto(item);
     }
+
     public async Task<PantryItemDto> CreateAsync(CreateUpdatePantryItemDto input)
     {
-        var pantryItem = new PantryItem
+        var pantryItem = ObjectMapper.Map<CreateUpdatePantryItemDto, PantryItem>(input);
+        await _smartPantryItemRepository.InsertAsync(pantryItem);
+        return ToDto(pantryItem);
+        /*var pantryItem = new PantryItem
         {
             Id = GuidGenerator.Create(),
             Name = input.Name,
@@ -49,8 +47,18 @@ public class SmartPantryService : ApplicationService, ISmartPantryService
             Note = input.Note
         };
         await _smartPantryItemRepository.InsertAsync(pantryItem);
-        return ToDto(pantryItem);
+        return ToDto(pantryItem);*/
     }
+    /* public async Task<List<PantryItemDto>> GetListAsync()
+     {
+         var items = await _smartPantryItemRepository.GetListAsync();
+         return items
+             .Select(item => new PantryItemDto
+             {
+                 Id = item.Id
+             }).ToList();
+     }*/
+
 
     public async Task DeleteAsync(Guid id)
     {
@@ -74,8 +82,8 @@ public class SmartPantryService : ApplicationService, ISmartPantryService
             totalCount,
             itemsDtos
         );
-    }   
-        public async Task<PantryItemDto> UpdateAsync(Guid id, CreateUpdatePantryItemDto input)
+    }
+    public async Task<PantryItemDto> UpdateAsync(Guid id, CreateUpdatePantryItemDto input)
     {
         var item = await _smartPantryItemRepository.GetAsync(id);
         item.Name = input.Name;

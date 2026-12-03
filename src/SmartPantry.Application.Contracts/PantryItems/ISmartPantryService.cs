@@ -19,6 +19,6 @@ public interface ISmartPantryService : ICrudAppService<
     //Task<PantryItemDto> CreateAsync(PantryItemDto input);
 
     //Task DeleteAsync(Guid id);
-    Task<PantryItemDto> GetAsync(Guid id);
+    //Task<PantryItemDto> GetAsync(Guid id);
 }
 
