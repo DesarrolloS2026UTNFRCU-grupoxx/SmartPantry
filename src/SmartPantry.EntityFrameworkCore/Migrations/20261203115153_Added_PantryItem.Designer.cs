@@ -13,7 +13,7 @@ using Volo.Abp.EntityFrameworkCore;
 namespace SmartPantry.Migrations
 {
     [DbContext(typeof(SmartPantryDbContext))]
-    [Migration("20261028214511_Added_PantryItem")]
+    [Migration("20261203115153_Added_PantryItem")]
     partial class Added_PantryItem
     {
         /// <inheritdoc />
@@ -163,6 +163,10 @@ namespace SmartPantry.Migrations
                         .HasMaxLength(128)
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Note")
                         .IsRequired()
                         .HasMaxLength(512)
@@ -172,10 +176,9 @@ namespace SmartPantry.Migrations
                         .HasMaxLength(128)
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("Status")
-                        .IsRequired()
+                    b.Property<int>("Status")
                         .HasMaxLength(128)
-                        .HasColumnType("nvarchar(128)");
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 

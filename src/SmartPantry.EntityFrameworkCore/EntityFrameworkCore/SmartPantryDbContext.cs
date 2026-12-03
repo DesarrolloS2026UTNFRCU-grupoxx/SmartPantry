@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using SmartPantry.Authors;
 using SmartPantry.Books;
 using SmartPantryApp.Entities;
+using SmartPantry.PantryItems;
 using Volo.Abp.AuditLogging.EntityFrameworkCore;
 using Volo.Abp.BackgroundJobs.EntityFrameworkCore;
 using Volo.Abp.BlobStoring.Database.EntityFrameworkCore;
@@ -103,12 +104,12 @@ public class SmartPantryDbContext :
             b.ToTable(SmartPantryConsts.DbTablePrefix + "PantryItem",
                 SmartPantryConsts.DbSchema);
             b.ConfigureByConvention(); //auto configure for the base class props
-            b.Property(x => x.Id).IsRequired().HasMaxLength(128);
-            b.Property(x => x.PantryId).IsRequired().HasMaxLength(128);
-            b.Property(x => x.Barcode).IsRequired().HasMaxLength(128);
-            b.Property(x => x.Expiration).IsRequired().HasMaxLength(128);
-            b.Property(x => x.Status).IsRequired().HasMaxLength(128);
-            b.Property(x => x.Note).HasMaxLength(512); 
+            b.Property(x => x.Id).IsRequired().HasMaxLength(LongConst.MaxLength);
+            b.Property(x => x.PantryId).IsRequired().HasMaxLength(LongConst.MaxLength);
+            b.Property(x => x.Barcode).IsRequired().HasMaxLength(LongConst.MaxLength);
+            b.Property(x => x.Expiration).IsRequired().HasMaxLength(LongConst.MaxLength);
+            b.Property(x => x.Status).IsRequired().HasMaxLength(LongConst.MaxLength);
+            b.Property(x => x.Note).HasMaxLength(LongConst.MaxNotesLength); 
         });
 
         //builder.Entity<YourEntity>(b =>

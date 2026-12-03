@@ -7,6 +7,8 @@ namespace SmartPantry.PantryItems
     public enum ItemStatus
     {
         Cerrado,
-        Abierto
+        Abierto,
+        Mal_estado,
+        Consumido
     }
 }

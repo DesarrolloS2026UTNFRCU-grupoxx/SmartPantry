@@ -16,10 +16,11 @@ namespace SmartPantry.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", maxLength: 128, nullable: false),
+                    Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     PantryId = table.Column<Guid>(type: "uniqueidentifier", maxLength: 128, nullable: false),
                     Barcode = table.Column<string>(type: "nvarchar(128)", maxLength: 128, nullable: false),
                     Expiration = table.Column<DateTime>(type: "datetime2", maxLength: 128, nullable: false),
-                    Status = table.Column<string>(type: "nvarchar(128)", maxLength: 128, nullable: false),
+                    Status = table.Column<int>(type: "int", maxLength: 128, nullable: false),
                     Note = table.Column<string>(type: "nvarchar(512)", maxLength: 512, nullable: false)
                 },
                 constraints: table =>
