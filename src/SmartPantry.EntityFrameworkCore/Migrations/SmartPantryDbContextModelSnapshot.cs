@@ -160,6 +160,10 @@ namespace SmartPantry.Migrations
                         .HasMaxLength(128)
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Note")
                         .IsRequired()
                         .HasMaxLength(512)
@@ -169,10 +173,9 @@ namespace SmartPantry.Migrations
                         .HasMaxLength(128)
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("Status")
-                        .IsRequired()
+                    b.Property<int>("Status")
                         .HasMaxLength(128)
-                        .HasColumnType("nvarchar(128)");
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
