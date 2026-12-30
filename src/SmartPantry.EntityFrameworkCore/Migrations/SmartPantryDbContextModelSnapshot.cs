@@ -151,6 +151,9 @@ namespace SmartPantry.Migrations
                         .HasMaxLength(128)
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<DateTime>("Added")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Barcode")
                         .IsRequired()
                         .HasMaxLength(128)

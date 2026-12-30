@@ -32,24 +32,24 @@ public class SmartPantryService : ApplicationService, ISmartPantryService
         return ToDto(item);
     }
 
-    public async Task<PantryItemDto> CreateAsync(CreateUpdatePantryItemDto input)
-    {
-        var pantryItem = ObjectMapper.Map<CreateUpdatePantryItemDto, PantryItem>(input);
-        await _smartPantryItemRepository.InsertAsync(pantryItem);
-        return ObjectMapper.Map<PantryItem, PantryItemDto>(pantryItem);
-        /*var pantryItem = new PantryItem
-        {
-            Id = GuidGenerator.Create(),
-            Name = input.Name,
-            PantryId = input.PantryId,
-            Barcode = input.Barcode,
-            Expiration = input.Expiration,
-            Status = ParseStatus(input.Status),
-            Note = input.Note
-        };
-        await _smartPantryItemRepository.InsertAsync(pantryItem);
-        return ToDto(pantryItem);*/
-    }
+    //public async Task<PantryItemDto> CreateAsync(CreateUpdatePantryItemDto input)
+    //{
+    //    var pantryItem = ObjectMapper.Map<CreateUpdatePantryItemDto, PantryItem>(input);
+    //    await _smartPantryItemRepository.InsertAsync(pantryItem);
+    //    return ObjectMapper.Map<PantryItem, PantryItemDto>(pantryItem);
+    //    /*var pantryItem = new PantryItem
+    //    {
+    //        Id = GuidGenerator.Create(),
+    //        Name = input.Name,
+    //        PantryId = input.PantryId,
+    //        Barcode = input.Barcode,
+    //        Expiration = input.Expiration,
+    //        Status = ParseStatus(input.Status),
+    //        Note = input.Note
+    //    };
+    //    await _smartPantryItemRepository.InsertAsync(pantryItem);
+    //    return ToDto(pantryItem);*/
+    //}
     /* public async Task<List<PantryItemDto>> GetListAsync()
      {
          var items = await _smartPantryItemRepository.GetListAsync();
@@ -59,6 +59,32 @@ public class SmartPantryService : ApplicationService, ISmartPantryService
                  Id = item.Id
              }).ToList();
      }*/
+    public async Task<PantryItemDto> CreateAsync(CreateUpdatePantryItemDto input)
+    {
+        if (!Enum.TryParse<ItemStatus>(input.Status, true, out var status) ||
+            !Enum.IsDefined(status))
+        {
+            throw new ArgumentException(
+                "El estado del ítem no es válido.",
+                nameof(input.Status));
+        }
+
+        var pantryItem = new PantryItem
+        {
+            Id = GuidGenerator.Create(),
+            Name = input.Name,
+            PantryId = input.PantryId,
+            Barcode = input.Barcode,
+            Expiration = input.Expiration,
+            Added = DateTime.UtcNow,
+            Status = status,
+            Note = input.Note
+        };
+
+        await _smartPantryItemRepository.InsertAsync(pantryItem);
+
+        return ToDto(pantryItem);
+    }
 
 
     public async Task DeleteAsync(Guid id)
@@ -114,6 +140,7 @@ public class SmartPantryService : ApplicationService, ISmartPantryService
         PantryId = item.PantryId,
         Barcode = item.Barcode,
         Expiration = item.Expiration,
+        Added = item.Added,
         Status = item.Status,
         Note = item.Note
     };
